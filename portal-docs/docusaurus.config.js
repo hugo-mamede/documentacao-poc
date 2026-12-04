@@ -74,6 +74,20 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'epaper',
+        path: 'docs-epaper',
+        routeBasePath: 'epaper',
+        sidebarPath: './sidebarsEpaper.js',
+        editUrl:
+          'https://github.com/hugo-mamede/documentacao-poc/edit/main/portal-docs/',
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -89,6 +103,7 @@ const config = {
           src: 'img/logo.svg',
         },
         items: [
+          {type: 'docsVersionDropdown', docsPluginId: 'epaper', position: 'left'},
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
