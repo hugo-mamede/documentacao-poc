@@ -1,9 +1,32 @@
 \usepackage{fancyhdr}
+\usepackage{graphicx}
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{ePaper}
-\fancyhead[R]{Versão 4.7}
-\fancyfoot[L]{Manual de Utilização}
-\fancyfoot[R]{\thepage}
+
+% Cabeçalho
+\fancyhead[L]{\includegraphics[height=0.7cm]{pdf-templates/epaper-assets/epaper-cabecalho.png}}
+\fancyhead[R]{\small Versão 4.7}
+
+% Rodapé
+\fancyfoot[L]{\small Manual de Utilização}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[R]{\includegraphics[height=0.7cm]{pdf-templates/epaper-assets/mind-rodape.png}}
+
+% Linhas horizontais
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\headheight}{28pt}
+\setlength{\footskip}{38pt}
+
+% Tipografia Segoe UI
+\usepackage{fontspec}
+\setmainfont[
+  Path=pdf-templates/fonts/,
+  BoldFont=segoeuib.ttf
+]{segoeui.ttf}
+
+\usepackage{tikz}
+
+\usepackage{eso-pic}
