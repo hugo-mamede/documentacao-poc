@@ -11,17 +11,17 @@ const produtos = [
   {
     nome: 'PrismaWeb',
     descricao: 'Documentação de gestão de bibliotecas.',
-    url: '/docs/prismaweb/',
+    url: '/docs/PrismaWeb/',
   },
   {
     nome: 'Kapture',
     descricao: 'Documentação de digitalização e equipamentos.',
-    url: '/docs/kapture/',
+    url: '/docs/Kapture/',
   },
   {
     nome: 'X-arq',
     descricao: 'Documentação de gestão arquivística.',
-    url: '/docs/x-arq/',
+    url: '/docs/X-arq/',
   },
 ];
 

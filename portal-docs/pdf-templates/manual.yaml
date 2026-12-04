@@ -1,0 +1,17 @@
+---
+title: "Manual de Utilização — Criar pedido"
+subtitle: "ePaper | Versão 4.7"
+author: "Documentação de Produtos"
+date: ""
+lang: pt-PT
+documentclass: report
+fontsize: 11pt
+geometry:
+  - a4paper
+  - margin=2.5cm
+colorlinks: true
+linkcolor: blue
+toc: true
+toc-depth: 3
+numbersections: true
+---

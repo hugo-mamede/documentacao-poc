@@ -28,3 +28,10 @@ da submissão do pedido.
 
 > Funcionalidade fictícia utilizada apenas
 > para demonstrar o versionamento.
+
+
+## Exemplo ilustrado
+
+A imagem seguinte apresenta um exemplo de interface.
+
+![Exemplo de interface](./img/inicial.png)

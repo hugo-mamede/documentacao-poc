@@ -28,3 +28,9 @@ da submissão do pedido.
 
 > Funcionalidade fictícia utilizada apenas
 > para demonstrar o versionamento.
+
+## Exemplo ilustrado
+
+A imagem seguinte apresenta um exemplo de interface.
+
+![Exemplo de criação de pedido](./img/criar-pedido.png)
