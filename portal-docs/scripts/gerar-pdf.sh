@@ -8,11 +8,34 @@ if [[ "$VERSAO" != "4.6" && "$VERSAO" != "4.7" ]]; then
   exit 1
 fi
 
+# Identificação dinâmica do manual
+PRODUTO="ePaper"
+MODULO="${MODULO:-Atendimento Online}"
+TITULO="${TITULO:-Manual de Utilização}"
+VERSAO_CAPA="$VERSAO"
+
 PASTA="epaper_versioned_docs/version-$VERSAO/Manuais/atendimento-online"
-ORIGEM="$PASTA/criar-pedido.md"
-DESTINO="pdf-output/ePaper_${VERSAO}_Criar_Pedido.pdf"
+TOPICO="${2:-criar-pedido.md}"
+ORIGEM="$PASTA/$TOPICO"
+
+if [[ ! -f "$ORIGEM" ]]; then
+  echo "Ficheiro não encontrado: $ORIGEM"
+  exit 1
+fi
+
+RECURSOS="$(dirname "$ORIGEM")"
+NOME=$(basename "$ORIGEM" .md)
+DESTINO="pdf-output/ePaper_${VERSAO}_${NOME}.pdf"
 
 mkdir -p pdf-output
+
+# Gerar os dados da capa para a versão selecionada
+sed \
+  -e "s|{ePaper}|{$PRODUTO}|g" \
+  -e "s|{Atendimento Online}|{$MODULO}|g" \
+  -e "s|{Manual de Utilização}|{$TITULO}|g" \
+  -e "s|{4.7}|{$VERSAO_CAPA}|g" \
+  pdf-templates/dados-capa.tex > pdf-output/dados-capa.tex
 
 CABECALHO=$(mktemp --suffix=.tex)
 CAPA=$(mktemp --suffix=.tex)
@@ -30,7 +53,7 @@ pandoc "$ORIGEM" \
   --include-before-body=pdf-templates/capa.tex \
   --include-after-body=pdf-templates/contracapa.tex \
   --metadata="title:" \
-  --resource-path="$PASTA" \
+  --resource-path="$RECURSOS" \
   --pdf-engine=xelatex \
   --standalone \
   --toc \

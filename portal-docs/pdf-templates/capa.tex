@@ -1,9 +1,41 @@
+% Capa dinâmica ePaper
+\input{pdf-output/dados-capa.tex}
+
 \begin{titlepage}
 \thispagestyle{empty}
+
+% Fundo gráfico original
 \AddToShipoutPictureBG*{%
   \AtPageLowerLeft{%
-    \includegraphics[width=\paperwidth,height=\paperheight]{pdf-templates/epaper-assets/referencia-capa.png}%
+    \includegraphics[width=\paperwidth,height=\paperheight]{pdf-templates/epaper-assets/capa-epaper-fundo-limpo.png}%
   }%
 }
+
+% Textos dinâmicos
+\begin{tikzpicture}[remember picture,overlay]
+
+\node[
+  anchor=west,
+  text=green!25,
+  font=\fontsize{22}{26}\selectfont\bfseries
+] at ([xshift=.10\paperwidth,yshift=.22\paperheight]current page.south west)
+{\ModuloManual};
+
+\node[
+  anchor=west,
+  text=white,
+  font=\fontsize{14}{17}\selectfont
+] at ([xshift=.10\paperwidth,yshift=.1855\paperheight]current page.south west)
+{Versão \VersaoManual};
+
+\node[
+  anchor=west,
+  text=white,
+  font=\fontsize{21}{26}\selectfont
+] at ([xshift=.10\paperwidth,yshift=.07\paperheight]current page.south west)
+{\TituloManual};
+
+\end{tikzpicture}
+
 \null
 \end{titlepage}
