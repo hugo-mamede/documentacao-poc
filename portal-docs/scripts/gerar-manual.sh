@@ -3,8 +3,32 @@ set -euo pipefail
 
 VERSAO="${1:-4.7}"
 MANUAL="${2:-atendimento-online}"
+CATEGORIA="${3:-manuais}"
 
-LISTA="pdf-templates/manuais/$MANUAL.txt"
+case "$CATEGORIA" in
+  manuais|guias|release-notes) ;;
+  *)
+    echo "Categoria inválida: $CATEGORIA"
+    exit 1
+    ;;
+esac
+CATEGORIA="${3:-manuais}"
+
+case "$CATEGORIA" in
+  manuais|guias|release-notes) ;;
+  *)
+    echo "Categoria inválida: $CATEGORIA"
+    exit 1
+    ;;
+esac
+
+case "$CATEGORIA" in
+  manuais) TITULO="Manual de Utilização" ;;
+  guias) TITULO="Guia" ;;
+  release-notes) TITULO="Release Notes" ;;
+esac
+
+LISTA="pdf-templates/$CATEGORIA/$MANUAL.txt"
 BASE="epaper_versioned_docs/version-$VERSAO"
 DESTINO="pdf-output/ePaper_${VERSAO}_${MANUAL}.pdf"
 
@@ -37,7 +61,8 @@ fi
 
 mkdir -p pdf-output
 
-sed "s/{4.7}/{$VERSAO}/g" \
+sed -e "s|{4.7}|{$VERSAO}|g" \
+    -e "s|{Manual de Utilização}|{$TITULO}|g" \
   pdf-templates/dados-capa.tex > pdf-output/dados-capa.tex
 
 CABECALHO=$(mktemp --suffix=.tex)
